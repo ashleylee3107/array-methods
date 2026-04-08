@@ -28,6 +28,7 @@ const INVENTORY = [
  */
 function getIds(items) {
   // TODO
+  return items.map((item) => item.id);
 }
 
 /**
@@ -36,6 +37,7 @@ function getIds(items) {
  */
 function getCategories(items) {
   // TODO
+  return items.map((category) => category.id);
 }
 
 /**
@@ -49,6 +51,7 @@ function getCategories(items) {
  */
 function getSkus(items) {
   // TODO
+  return items.map((item) => `${item.id}#${item.name}#${item.name.length}`);
 }
 
 /**
@@ -57,6 +60,7 @@ function getSkus(items) {
  */
 function getFruits(items) {
   // TODO
+  return items.filter((item) => item.category === "fruit");
 }
 
 /**
@@ -75,6 +79,7 @@ function getItemsByCategory(items, category) {
  */
 function getCheapItems(items) {
   // TODO
+  return items.filter((item) => item.price <= 2.5);
 }
 
 /**
@@ -83,6 +88,7 @@ function getCheapItems(items) {
  */
 function countItems(items) {
   // TODO
+  return items.reduce((total, item) => total + item.quantity, 0);
 }
 
 /**
@@ -91,6 +97,10 @@ function countItems(items) {
  */
 function getTotalCost(items) {
   // TODO
+  return items.reduce(
+    (totalCost, item) => totalCost + item.price * item.quantity,
+    0,
+  );
 }
 
 /**
@@ -99,4 +109,6 @@ function getTotalCost(items) {
  */
 function getMostExpensiveItem(items) {
   // TODO
+  return items.reduce((best, item) => (item.price > best.price ? item : best));
 }
+//js does this automatically -> first param = items[0] and second param = items[1]
