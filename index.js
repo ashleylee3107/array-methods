@@ -37,7 +37,7 @@ function getIds(items) {
  */
 function getCategories(items) {
   // TODO
-  return items.map((category) => category.id);
+  return items.map((item) => item.category);
 }
 
 /**
@@ -70,6 +70,7 @@ function getFruits(items) {
  */
 function getItemsByCategory(items, category) {
   // TODO
+  return items.filter((item) => item.category === category);
 }
 
 /**
